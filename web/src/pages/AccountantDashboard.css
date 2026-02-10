@@ -1,0 +1,397 @@
+.accountant-dashboard {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #333;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.dashboard-header h1 {
+  color: #333;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tabs button {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  color: #333;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tabs button:hover {
+  background: #e9ecef;
+}
+
+.tabs button.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+.job-list {
+  max-height: 600px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.job-card {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  color: #333;
+  background: white;
+}
+
+.job-card:hover {
+  background: #f8f9fa;
+}
+
+.job-card.selected {
+  border-color: #667eea;
+  background: #eef2ff;
+}
+
+.job-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.job-card-body {
+  color: #666;
+}
+
+.job-card-body div {
+  margin-bottom: 4px;
+}
+
+.job-summary {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  color: #333;
+}
+
+.job-summary div {
+  color: #333;
+}
+
+.job-summary strong {
+  color: #333;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form label {
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.form input, .form select, .form textarea {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #333;
+  background: white;
+}
+
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.form input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.form button, .btn-primary, .btn-secondary, .btn-danger {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form button, .btn-primary {
+  background: #667eea;
+  color: white;
+}
+
+.form button:hover:not(:disabled), .btn-primary:hover {
+  background: #5568d3;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #138496;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  color: #333;
+}
+
+.table thead {
+  background: #f8f9fa;
+}
+
+.table thead th {
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+.loading {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  font-weight: 500;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.history-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  flex-wrap: wrap;
+}
+
+.filters label {
+  color: #333;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filters input, .filters select {
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #333;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.column-hint {
+  margin-top: 10px;
+  padding: 8px;
+  background: #e7f3ff;
+  border-radius: 4px;
+  color: #0066cc;
+  font-size: 12px;
+  text-align: center;
+}
+
+.column-toggle-panel {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.column-toggle-header {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.column-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.column-checkboxes label {
+  color: #333;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+}
+
+.items-section {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.items-section h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 16px;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.items-table th, .items-table td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: left;
+  color: #333;
+  background: white;
+}
+
+.items-table th {
+  background: #e9ecef;
+  font-weight: 600;
+  color: #333;
+}
+
+.items-table tfoot td {
+  background: #e9ecef;
+  font-weight: 600;
+}
+
+.empty-items {
+  color: #777;
+  padding: 10px;
+  text-align: center;
+}
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-small.btn-secondary {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-small.btn-secondary:hover {
+  background: #138496;
+}
+
+.items-section h3 {
+  color: #333;
+}

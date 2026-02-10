@@ -1,0 +1,13 @@
+1.databse cahnge 
+'-- Add outside_cost_description column to job_costs table
+ALTER TABLE job_costs
+ADD COLUMN outside_cost_description TEXT;
+
+'
+
+to add new input on both manager and accountant dashboards for outside costs description
+and also on invoice to show the description and price 
+
+
+2.various cost was removed from manager dashboard and accountant dashboard
+3.outside_cost_description was added on job_costs table therefor on accountant dashboard and manager's dashboard. it will be shown in the invoice

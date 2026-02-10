@@ -1,0 +1,4 @@
+on receptionist dashboard
+stats was added and filter by status
+
+as shown in images

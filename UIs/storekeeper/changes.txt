@@ -1,0 +1,9 @@
+1. added sorting and search feature on 'stock' tab
+2. added stats of stock on 'stock' tab 
+   stats: totalitems, in stock, low stock(<10), out of stock, total value 
+3. added new column on 'stock' table called total value
+
+also on 'movement' tab 
+added:
+stats: total movements, stockin, stockout, netchange
+filtering and search 

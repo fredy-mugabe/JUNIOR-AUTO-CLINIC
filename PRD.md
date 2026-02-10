@@ -1,0 +1,557 @@
+# 🚗 Garage Management System
+
+## 🧑‍💻 Technology Stack
+* tech-stack: 
+  sql, express, react,nodejs
+
+* Database: postgreSQL  / Supabase
+* Export: Excel / PDF
+* Printing: **Built-in HTML templates (Job card & Invoice)**
+* Authentication: Session based
+
+✔ Chosen for easy debugging, hosting, and long-term maintenance
+
+## Roles, Inputs, Permissions & Features
+
+This document clearly explains **what each role can input, see, do (permissions), and all system features**. Nothing is omitted.
+
+---
+
+# 👥 SYSTEM ROLES
+
+1. Receptionist
+2. Garage Manager
+3. Store Keeper (Stock Manager)
+4. Accountant
+
+---
+
+# 🔁 JOB STATUS FLOW
+
+`OPEN → INSPECTED → AWAITING_STOCK → STOCK_CONFIRMED → INVOICED → PAID / PARTIALLY_PAID`
+
+---
+
+# 1️⃣ RECEPTIONIST
+
+## 🔹 Inputs
+
+* Client name
+* Client phone
+* Client address (optional)
+* Vehicle plate number
+* Vehicle brand
+* Vehicle model
+* Vehicle color
+* Manufacture year
+* Mileage
+* Engine number / type
+* Chassis number
+* Problem description
+
+⚠ Editable **ONLY when status = OPEN**
+
+---
+
+## 👁 Can See (Tables)
+
+* `clients`
+* `vehicles`
+* `jobs` (limited columns)
+
+### Visible fields
+
+* Job ID
+* Client name
+* Plate number
+* Status
+* Created date
+
+---
+
+## 🔐 Permissions
+
+* Create job
+* Edit car details (OPEN only)
+* View job status
+
+❌ Cannot
+
+* See prices
+* See stock
+* See labour
+* See invoice
+* Edit after inspection
+
+---
+
+## ⭐ Features
+
+* Register new job
+* Search job
+* Edit vehicle info
+* Track job status
+
+---
+
+# 2️⃣ GARAGE MANAGER
+
+## 🔹 Inputs
+
+* Work to be performed
+* Team name (dropdown)
+* Expected release date
+
+### Accessories checklist
+
+* Spare wheel
+* Jack
+* Wheel spanner
+* Radio
+* Side mirrors
+* Headrests
+* Toolkit
+* First aid kit
+* Number plates
+* Notes
+
+### Financial preparation
+
+* Outside work description
+* Outside work price
+* Quotation
+* Outside items + prices
+
+---
+
+## 👁 Can See (Tables)
+
+* `clients`
+* `vehicles`
+* `jobs`
+* `job_stock`
+* `job_costs`
+
+### Visible fields
+
+* All receptionist inputs
+* Stock items (read-only)
+* Labour (read-only)
+* Costs (read-only)
+
+---
+
+## 🔐 Permissions
+
+* Inspect car
+* Edit own inputs
+* Print worksheet
+
+❌ Cannot
+
+* Edit stock
+* Generate invoice
+* Confirm payment
+
+---
+
+## ⭐ Features
+
+* Job inspection
+* Accessories check
+* Prepare quotation
+* Assign teams
+* Print job card for mechanic
+
+---
+
+# 📝 JOB CARD (WORKSHEET)
+
+## Purpose
+
+The **Job Card** is printed by the **Garage Manager** and handed to the **Mechanic**. It is used only for recording **items used and quantities** during repair.
+
+---
+
+## 🔹 Printed by: Garage Manager
+
+### Job Card must contain:
+
+* Job ID
+* Client name
+* Vehicle details (plate, model, color)
+* Problem description (read-only)
+* Work to be performed (read-only)
+* Assigned team / mechanic name
+* Date opened
+* Expected release date
+
+---
+
+## 🔹 Mechanic Section (Fillable)
+
+✔ Mechanic can ONLY fill:
+
+* Item name
+* Quantity used
+
+❌ Mechanic CANNOT:
+
+* Enter prices
+* Change job details
+* Change work description
+* Change status
+
+---
+
+## 🔒 Control Rules
+
+* Prices are auto-fetched later by **Store Keeper / Accountant**
+* Job card is for **recording usage only**
+* One job card per job
+* Filled job card is submitted back to manager/store keeper
+
+---
+
+# 3️⃣ STORE KEEPER (STOCK MANAGER)
+
+## 🔹 Inputs
+
+### Job related
+
+* Job ID
+* Item
+* Quantity
+
+### Outside items
+
+* Item
+* Quantity
+
+### Stock dashboard
+
+* Add stock
+
+  * Item name
+  * Category
+  * Quantity
+  * Unit price (SET HERE)
+
+✔ Stock keeper defines prices when creating stock items
+
+---
+
+## 👁 Can See (Tables)
+
+* `stock_items`
+* `stock_movements`
+* `jobs`
+
+### Visible fields
+
+* Job details
+* Manager inputs
+* Stock balance
+
+---
+
+## 🔐 Permissions
+
+* Issue stock
+* Update quantities
+* Manage stock
+
+❌ Cannot
+
+* Change prices on issued jobs (only during stock creation)
+* See invoice
+* Edit labour
+
+---
+
+## ⭐ Features
+
+* Price fetched from stock table
+* Outside work separated but recorded
+* Outside stock NOT mixed with job stock
+* Outside items appear in history (toggle view)
+* Dropdown item selection
+* Auto stock deduction
+* Negative stock prevention
+* Outside stock issue
+
+---
+
+# 4️⃣ ACCOUNTANT
+
+## 🔹 Inputs
+
+### Prices
+
+* Item prices
+* Labour hourly rate
+
+### Job costing
+
+* Labour hours
+* Outside costs
+* Various costs
+
+### Invoice
+
+* Generate invoice
+* VAT 18%
+* Payment status
+* Amount paid
+
+### Override system
+
+* All edits stored in
+
+  * `accountant_edits` table
+
+---
+
+## 👁 Can See (Tables)
+
+* `clients`
+* `vehicles`
+* `jobs`
+* `job_stock`
+* `job_costs`
+* `stock_movements`
+* `accountant_edits`
+* `invoices`
+
+---
+
+## 🔐 Permissions
+
+* Edit everything
+* Final confirmation
+* Monthly export
+* Monthly deletion
+
+---
+
+## ⭐ Features
+
+* Invoice generation
+* Built-in HTML invoice template
+* Browser print (no PDF dependency)
+* VAT calculation
+* Payment tracking
+* Data export
+* Data deletion
+
+---
+
+## 🧾 INVOICE CONTENT (FINAL DOCUMENT)
+
+### Generated by: Accountant
+
+### Invoice must contain:
+
+* Invoice number
+* Job ID
+* Client name & contact
+* Vehicle details
+* Invoice date
+
+---
+
+### Itemized Charges (Table)
+
+Each row must show:
+
+* Category (Spare parts / Labour / Outside work / Other)
+* Description / Item name
+* Quantity (if applicable)
+* Unit price
+* Line total
+
+---
+
+### Tax & Totals Section
+
+* Subtotal (before VAT)
+* VAT (18%)
+* Grand total (VAT included)
+* Amount paid
+* Balance due
+
+---
+
+### Rules
+
+* Prices are locked after invoicing
+* VAT is auto-calculated
+* Invoice is read-only for all roles except Accountant
+* Printed invoice reflects final confirmed values
+
+---
+
+# 🗂 HISTORY PAGE
+
+### Column visibility rule
+
+* Default shows **few important columns only**
+* User can:
+
+  * Right-click column header
+  * Enable/disable extra columns (like Windows File Explorer)
+* Preferences saved per user
+* Hidden columns still included in export
+
+### Features
+
+* Search
+* Filter by month
+* Toggle columns
+* Toggle outside items
+
+### Download
+
+* Bulk export (all rows)
+
+* Export filtered rows only
+
+* Export with **all columns** (even hidden ones)
+
+* User can choose:
+
+  * Excel
+  * PDF
+
+* Monthly report supported
+
+* Excel / PDF
+
+* All columns
+
+* Filtered rows
+
+### Delete
+
+* **Manual deletion only**
+
+* Can delete **once every 2 months only**
+
+* System blocks second delete within 2 months
+
+* Deletion disabled if:
+
+  * Any unpaid / partially paid job exists
+
+* User must:
+
+  * Download first
+  * Confirm deletion
+
+* No automatic cleanup
+
+* Monthly only
+
+* Disabled if unpaid job exists
+
+* Manual confirmation
+
+---
+
+# 🗄 DATABASE DESIGN RULES
+
+* Minimal schema (only essential tables)
+* **Maximum 4–5 tables only**
+* No RLS (Row Level Security)
+* Simple foreign keys
+* No over-normalization
+* Avoid duplicate data
+* Use indexes only on primary keys
+* No soft deletes (real delete only)
+* Timestamps only:
+
+  * created_at
+  * updated_at
+  * confirmed_at
+
+---
+
+# 🔄 REAL-TIME VISIBILITY RULE
+
+* All roles see **live data in real time**
+* Every action is done **after selecting a Job ID**
+* Changes reflect instantly for:
+
+  * Receptionist
+  * Manager
+  * Store keeper
+  * Accountant
+* No local cache
+* Single shared database
+
+---
+
+# 🔒 GLOBAL RULES
+
+* Status only moves forward
+* Once INVOICED
+
+  * All data locked
+  * Only payment can change
+
+### Data retention rules
+
+* Data deletion is:
+
+  * Manual
+  * Monthly
+  * Controlled by accountant only
+
+* Deletion cannot:
+
+  * Run twice in 2 months
+  * Run if unpaid jobs exist
+
+* Export option always visible until table empty
+
+* Status only moves forward
+
+* Once INVOICED
+
+  * All data locked
+  * Only payment can change
+
+---
+
+# 🛠 SYSTEM FEATURES (FULL LIST)
+
+* Role based dashboards
+* Permissions control
+* Job workflow
+* Stock tracking
+* Auto price calculation
+* VAT automation
+* Invoice printing
+* History page
+* Column toggle
+* Monthly export
+* Monthly deletion
+* Outside stock issue
+* Accessories checklist
+* Data locking
+
+---
+
+# ✅ FINAL NOTES
+
+This system is:
+
+* Simple
+* Secure
+* Professional
+* Easy to maintain
+* Matches real garage workflow
+
+---
+
+# 🚀 END OF DOCUMENT
