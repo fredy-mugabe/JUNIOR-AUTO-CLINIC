@@ -29,6 +29,7 @@
   "devDependencies": {
     "@supabase/supabase-js": "^2.90.1",
     "bcrypt": "^6.0.0",
-    "dotenv": "^17.2.3"
+    "dotenv": "^17.2.3",
+    "vite": "^7.3.1"
   }
 }
