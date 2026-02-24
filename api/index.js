@@ -79,7 +79,8 @@ app.use('/accountant', accountantRouter);
 const quotationsRouter = require('./routes/quotations');
 app.use('/', quotationsRouter);
 
-app.listen(PORT, () => {
-  console.log(`API listening on http://localhost:${PORT}`);
-});
+// app.listen(PORT, () => {
+//   console.log(`API listening on http://localhost:${PORT}`);
+// });
+module.exports = app; 
 
