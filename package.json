@@ -10,6 +10,10 @@
     "dev:api": "npm --prefix api run dev",
     "dev:web": "npm --prefix web run dev",
     "dev": "npm run dev:api",
+    "build": "npm --prefix web run build",
+    "build:api": "cd api && npm install",
+    "build:web": "npm --prefix web run build",
+    "start": "npm --prefix api start",
     "lint": "echo \"(Phase 1) Lint not configured yet\"",
     "test": "echo \"(Phase 1) No tests yet\" && exit 0"
   },
